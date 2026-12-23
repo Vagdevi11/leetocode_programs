@@ -5,6 +5,7 @@
 #         self.next = next
 class Solution:
     def middleNode(self, head: ListNode | None) -> ListNode | None:
+        """
         count=0
         temp=head
         while temp!=None:
@@ -14,5 +15,13 @@ class Solution:
         temp=head
         for i in range(half):
             temp=temp.next
-        return temp        
+        return temp  
+        """
+        #second method fast and slow approach or tortise hare approach
+        slow=fast=head
+        while fast!=None and fast.next!=None:
+            slow=slow.next
+            fast=fast.next.next
+        return slow
+
         
