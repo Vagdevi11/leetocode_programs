@@ -13,10 +13,8 @@ class Solution:
         while temp!=None and temp.next!=None :
             if head==None:
                 return head
-        
             elif head.val==val:
                 head=head.next
-    
             elif temp.next.val==val:
                 temp.next=temp.next.next
             else:
