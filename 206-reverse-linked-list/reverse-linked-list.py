@@ -5,6 +5,7 @@
 #         self.next = next
 class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
+        """
         l=[]
         temp=head
         while temp!=None:
@@ -17,4 +18,14 @@ class Solution:
             temp2.val= l[i]
             temp2=temp2.next
             i+=1
-        return head    
+        return head 
+        """
+        #the method to change the links
+        prev=next=None
+        curr=head
+        while curr!=None:
+            next=curr.next
+            curr.next=prev
+            prev=curr
+            curr=next
+        return prev       
